@@ -1,558 +1,179 @@
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.1//EN"
-  "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
-<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en">
+<!doctype html>
+<html lang="en">
 <head>
-<meta name="generator" content="jemdoc, see http://jemdoc.jaboc.net/" />
-<meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<link rel="stylesheet" href="jemdoc.css" type="text/css" />
-<link rel="stylesheet" href="lai.css" type="text/css" />
-<title>Yuxiang Zhang</title>
-<!-- MathJax -->
-<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.5/latest.js?config=TeX-MML-AM_CHTML" async="async"></script>
-<script type="text/x-mathjax-config">
-MathJax.Hub.Config({
-  TeX: { equationNumbers: { autoNumber: "AMS" } }
-});
-</script>
-<!-- End MathJax -->
-<style type="text/css">
-  :root {
-    --bg-top: #f3f9f8;
-    --bg-bottom: #e5edf5;
-    --surface: #ffffff;
-    --surface-soft: #f7fbfd;
-    --line: #d6e2ea;
-    --ink: #193446;
-    --muted: #557080;
-    --accent: #0f766e;
-    --accent-soft: #e6f4f2;
-    --accent-2: #a34d13;
-    --shadow: 0 16px 34px rgba(25, 52, 70, 0.12);
-    --radius: 14px;
-  }
-
-  html {
-    scroll-behavior: smooth;
-  }
-
-  body {
-    margin: 0;
-    padding-bottom: 10px;
-    color: var(--ink);
-    font-family: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Palatino, serif;
-    background:
-      radial-gradient(circle at 12% 10%, #fefefe 0%, rgba(254, 254, 254, 0) 42%),
-      radial-gradient(circle at 92% 22%, #eef8f5 0%, rgba(238, 248, 245, 0) 34%),
-      linear-gradient(168deg, var(--bg-top) 0%, var(--bg-bottom) 100%);
-  }
-
-  table#tlayout {
-    width: min(1220px, 96vw);
-    margin: 18px auto 28px auto;
-    border-spacing: 14px;
-    background: transparent;
-  }
-
-  #layout-menu {
-    min-width: 148px;
-    box-sizing: border-box;
-    padding: 12px 10px;
-    border-radius: var(--radius);
-    border: 1px solid var(--line);
-    background: rgba(255, 255, 255, 0.9);
-    box-shadow: 0 10px 24px rgba(20, 39, 58, 0.1);
-    backdrop-filter: blur(3px);
-    position: sticky;
-    top: 16px;
-  }
-
-  #layout-menu .menu-item {
-    padding-left: 0;
-    text-indent: 0;
-    margin: 4px 0;
-  }
-
-  #layout-menu a {
-    display: block;
-    margin-left: 0;
-    padding: 8px 11px;
-    border-radius: 10px;
-    line-height: 1.3em;
-    color: #1c576a;
-    font-family: "Trebuchet MS", "Avenir Next", "Segoe UI", sans-serif;
-    font-size: 0.92em;
-    letter-spacing: 0.2px;
-  }
-
-  #layout-menu a:link,
-  #layout-menu a:visited {
-    color: #1c576a;
-  }
-
-  #layout-menu a:hover {
-    color: #12495a;
-    background: var(--accent-soft);
-    border-bottom: none;
-  }
-
-  #layout-menu a.current:link,
-  #layout-menu a.current:visited {
-    color: #ffffff;
-    background: var(--accent);
-    border-bottom: none;
-  }
-
-  #layout-content {
-    box-sizing: border-box;
-    padding: 22px 24px 16px 24px;
-    border-radius: 18px;
-    border: 1px solid var(--line);
-    background: var(--surface);
-    box-shadow: var(--shadow);
-  }
-
-  a,
-  a > tt {
-    color: #0c6784;
-  }
-
-  a:hover {
-    border-bottom: 1px dotted #0c6784;
-  }
-
-  h1, h2, h3 {
-    color: #0f4c5f;
-    border-bottom: none;
-    font-family: "Optima", "Candara", "Avenir Next", "Segoe UI", sans-serif;
-    letter-spacing: 0.2px;
-  }
-
-  h1 {
-    margin-top: 0;
-    margin-bottom: 6px;
-    padding-top: 0;
-    padding-bottom: 0;
-    font-size: 2.02em;
-  }
-
-  h2 {
-    margin-top: 0;
-    margin-bottom: 8px;
-    padding-top: 0;
-    padding-bottom: 0;
-    font-size: 1.28em;
-  }
-
-  p {
-    line-height: 1.58;
-  }
-
-  div#toptitle {
-    margin-bottom: 14px;
-    border-bottom: none;
-    padding-bottom: 0;
-  }
-
-  .hero-card {
-    border: 1px solid #d6e3ea;
-    border-radius: var(--radius);
-    padding: 16px 18px;
-    margin-bottom: 14px;
-    background: linear-gradient(145deg, #ffffff 0%, #f6fbff 100%);
-    box-shadow: 0 10px 22px rgba(18, 55, 76, 0.09);
-  }
-
-  table.imgtable {
-    width: 100%;
-    margin: 0;
-  }
-
-  table.imgtable td {
-    vertical-align: top;
-  }
-
-  table.imgtable img {
-    width: 150px;
-    border-radius: 12px;
-    border: 2px solid #ffffff;
-    box-shadow: 0 8px 20px rgba(20, 49, 68, 0.2);
-  }
-
-  .profile-name {
-    margin-bottom: 2px;
-    font-size: 1.34em;
-  }
-
-  .profile-role {
-    margin-bottom: 9px;
-    color: var(--muted);
-    font-family: "Trebuchet MS", "Avenir Next", "Segoe UI", sans-serif;
-    font-size: 0.82em;
-    text-transform: uppercase;
-    letter-spacing: 1.1px;
-  }
-
-  .contact-list {
-    margin-top: 7px;
-    margin-bottom: 8px;
-  }
-
-  .contact-list div {
-    margin-bottom: 3px;
-  }
-
-  .quick-links {
-    margin-top: 8px;
-  }
-
-  .quick-links a {
-    display: inline-block;
-    margin-right: 8px;
-    margin-top: 6px;
-    padding: 5px 11px;
-    border-radius: 999px;
-    border: 1px solid #c8dae4;
-    background: #ffffff;
-    font-family: "Trebuchet MS", "Avenir Next", "Segoe UI", sans-serif;
-    font-size: 0.9em;
-  }
-
-  .quick-links a:hover {
-    border-color: #88b4c7;
-    background: #f2f9fc;
-  }
-
-  .quote {
-    margin-top: 10px;
-    padding: 9px 11px;
-    background: #f4f8fa;
-    border-left: 3px solid var(--accent-2);
-    border-radius: 2px;
-  }
-
-  .interest-tags {
-    margin-top: 10px;
-  }
-
-  .interest-tags span {
-    display: inline-block;
-    margin-right: 6px;
-    margin-top: 5px;
-    padding: 4px 10px;
-    border-radius: 999px;
-    background: #e6f1f9;
-    color: #1b4f66;
-    font-family: "Trebuchet MS", "Avenir Next", "Segoe UI", sans-serif;
-    font-size: 0.84em;
-    letter-spacing: 0.1px;
-  }
-
-  .section-card {
-    margin-top: 14px;
-    padding: 14px 16px 10px 16px;
-    border-radius: 12px;
-    border: 1px solid #dce7ef;
-    background: var(--surface-soft);
-    position: relative;
-    scroll-margin-top: 24px;
-  }
-
-  .section-card:before {
-    content: "";
-    position: absolute;
-    left: 0;
-    top: 12px;
-    bottom: 12px;
-    width: 3px;
-    border-radius: 2px;
-    background: linear-gradient(180deg, #0f766e 0%, #44a1b8 100%);
-  }
-
-  .section-card > * {
-    position: relative;
-    z-index: 1;
-  }
-
-  .news-list,
-  .award-list,
-  .publication-list {
-    margin-top: 0.3em;
-    padding-left: 22px;
-    list-style-type: disc;
-  }
-
-  .news-list li,
-  .award-list li,
-  .publication-list li {
-    margin-bottom: 5px;
-  }
-
-  .publication-title {
-    font-weight: bold;
-    color: #154f63;
-  }
-
-  .publication-venue {
-    color: #2f6173;
-    font-family: "Trebuchet MS", "Avenir Next", "Segoe UI", sans-serif;
-    font-size: 0.93em;
-  }
-
-  .note {
-    color: #5d7481;
-    font-size: 93%;
-  }
-
-  .visitor-counter {
-    margin-top: 10px;
-    text-align: center;
-  }
-
-  .visitor-counter img {
-    width: auto;
-    max-width: 100%;
-    border: 1px solid #d8e5ed;
-    border-radius: 10px;
-    box-shadow: 0 8px 22px rgba(21, 47, 66, 0.08);
-    height: auto;
-  }
-
-  div#footer {
-    border-top: none;
-    margin-top: 10px;
-    padding-top: 0;
-  }
-
-  .reveal {
-    opacity: 0;
-    transform: translateY(10px);
-    animation: rise-in 0.62s ease forwards;
-  }
-
-  .delay-1 { animation-delay: 0.08s; }
-  .delay-2 { animation-delay: 0.16s; }
-  .delay-3 { animation-delay: 0.24s; }
-  .delay-4 { animation-delay: 0.32s; }
-  .delay-5 { animation-delay: 0.4s; }
-
-  @keyframes rise-in {
-    to {
-      opacity: 1;
-      transform: translateY(0);
-    }
-  }
-
-  @media (max-width: 900px) {
-    table#tlayout,
-    table#tlayout tbody,
-    table#tlayout tr,
-    table#tlayout td {
-      display: block;
-      width: 100% !important;
-    }
-
-    table#tlayout {
-      margin-top: 10px;
-      border-spacing: 0;
-    }
-
-    #layout-menu {
-      position: static;
-      margin-bottom: 10px;
-      padding: 8px;
-    }
-
-    #layout-menu .menu-item {
-      display: inline-block;
-      margin: 2px 4px 2px 0;
-    }
-
-    #layout-menu a {
-      display: inline-block;
-      padding: 7px 9px;
-      font-size: 0.85em;
-    }
-
-    #layout-content {
-      border-radius: 14px;
-      padding: 14px 12px 12px 12px;
-    }
-
-    table.imgtable tr,
-    table.imgtable td {
-      display: block;
-      width: 100%;
-      text-align: left;
-    }
-
-    table.imgtable img {
-      width: 130px;
-      margin-bottom: 10px;
-    }
-
-    .section-card {
-      padding: 12px 12px 8px 12px;
-    }
-  }
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Yuxiang Zhang | HKUST (Guangzhou)</title>
+  <meta name="description" content="Yuxiang Zhang, Ph.D. student at HKUST (Guangzhou). Research on post-training for large language models, reasoning, and graph neural networks.">
+  <link rel="canonical" href="https://zhangyxrepo.github.io/homepage/">
+  <link rel="preload" href="assets/fonts/lato.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
 </head>
-<body>
-<table summary="Table for page layout." id="tlayout">
-<tr valign="top">
-<td id="layout-menu">
-  <div class="menu-item"><a href="index.html" class="current">Home</a></div>
-  <div class="menu-item"><a href="#about">About</a></div>
-  <div class="menu-item"><a href="#news">News</a></div>
-  <div class="menu-item"><a href="#research">Research</a></div>
-  <div class="menu-item"><a href="#awards">Awards</a></div>
-</td>
-<td id="layout-content">
-<div class="page-shell">
-  <div id="toptitle" class="reveal">
-    <h1>Yuxiang Zhang</h1>
-  </div>
+<body id="top">
+  <header>
+    <nav class="container" aria-label="Main">
+      <a class="home" href="#top">Yuxiang Zhang</a>
+      <a href="#news">News</a>
+      <a href="#research">Publications</a>
+      <a href="#awards">Awards</a>
+    </nav>
+  </header>
 
-  <div class="hero-card reveal delay-1">
-    <table class="imgtable">
-      <tr>
-        <td>
-          <img src="zyx.jpg" alt="Yuxiang Zhang Photo" />
-        </td>
-        <td align="left">
-          <p class="profile-name"><b>Yuxiang Zhang</b></p>
-          <div class="contact-list">
-            <div>
-              Ph.D. Student, AI Thrust, Information Hub,
-              <a href="https://www.hkust-gz.edu.cn/" target="_blank" rel="noopener noreferrer">HKUST (Guangzhou)</a>
-            </div>
-            <div>
-              M.S., <a href="http://www.ict.ac.cn/" target="_blank" rel="noopener noreferrer">Institute of Computing Technology</a>,
-              <a href="https://www.cas.cn/" target="_blank" rel="noopener noreferrer">CAS</a>
-            </div>
-          </div>
-
-          <div><b>Email:</b> yzhang800@connect.hkust-gz.edu.cn</div>
-          <div class="quick-links">
-            <a href="https://www.jianguoyun.com/p/DVRG1iIQgf3cDBjmvpcGIAA" target="_blank" rel="noopener noreferrer">Wechat Me</a>
-            <a href="mailto:yzhang800@connect.hkust-gz.edu.cn">Email Me</a>
-            <a href="https://scholar.google.com/citations?user=2qTqNjMAAAAJ&amp;hl=en" target="_blank" rel="noopener noreferrer">Google Scholar</a>
-          </div>
-
-          <div class="quote">
-            <b>Quote I love:</b> It is the courage to continue that counts.
-          </div>
-
-        </td>
-      </tr>
-    </table>
-  </div>
-
-  <div class="section-card reveal delay-2" id="about">
-    <h2>About Me</h2>
-    <p>
-      I am currently a Ph.D. student in the AI Thrust, Information Hub, at HKUST (Guangzhou), advised by Prof. Tianxiang Zhao.
-      I received my M.S. degree in Computer Science and Technology from the Institute of Computing Technology,
-      Chinese Academy of Sciences, where I was recommended for direct admission and worked with
-      Prof. <a href="http://www.ict.ac.cn/sourcedb/cn/jssrck/201411/t20141115_4253437.html/" target="_blank" rel="noopener noreferrer">Xiaochun Ye</a>.
-      I obtained my B.S. degree from <a href="https://www.xidian.edu.cn/" target="_blank" rel="noopener noreferrer">Xidian University</a>.
-    </p>
-  </div>
-
-  <div class="section-card reveal delay-3" id="news">
-    <h2>Top News</h2>
-    <ul class="news-list">
-      <li>
+  <main class="container">
+    <section id="about" class="profile" aria-labelledby="name">
+      <img class="portrait" src="assets/portrait.webp" alt="Yuxiang Zhang" width="780" height="1170">
+      <div>
+        <h1 id="name">Yuxiang Zhang <span lang="zh-Hans">张宇翔</span></h1>
         <p>
-          <b>[Mar 2026]</b>
-          <a href="https://arxiv.org/abs/2603.05004" target="_blank" rel="noopener noreferrer">Poisoning the Inner Prediction Logic of Graph Neural Networks for Clean-Label Backdoor Attacks</a>
-          is now available on <i>arXiv</i>.
+          I’m a Ph.D. student in the AI Thrust of the Information Hub at
+          <a href="https://www.hkust-gz.edu.cn/">HKUST (Guangzhou)</a>, advised by
+          Prof.&nbsp;<a href="https://tianxiangzhao.github.io/">Tianxiang Zhao</a>.
+          I work on <strong>post-training for large language models</strong>, with a focus on how models learn to revise their reasoning.
         </p>
-      </li>
-      <li>
         <p>
-          <b>[May 2025]</b>
-          <a href="https://ieeexplore.ieee.org/abstract/document/10980208/" target="_blank" rel="noopener noreferrer">Revisiting Edge Perturbation for Graph Neural Network in Graph Data Augmentation and Attack</a>
-          was accepted by <i>IEEE Transactions on Knowledge and Data Engineering (TKDE)</i>.
+          I received my M.S. in Computer Science and Technology from the
+          <a href="https://www.ict.ac.cn/">Institute of Computing Technology</a>,
+          <a href="https://www.cas.cn/">Chinese Academy of Sciences</a>, where I was recommended for direct admission
+          and worked with Prof.&nbsp;<a href="https://www.ict.ac.cn/sourcedb/cn/jssrck/201411/t20141115_4253437.html">Xiaochun Ye</a>.
+          I earned my B.S. at <a href="https://www.xidian.edu.cn/">Xidian University</a>.
         </p>
-      </li>
-      <li>
-        <p>
-          <b>[Dec 2024]</b>
-          <a href="https://arxiv.org/abs/2603.08270" target="_blank" rel="noopener noreferrer">SCL-GNN: Towards Generalizable Graph Neural Networks via Spurious Correlation Learning</a>
-          is now available on <i>arXiv</i>.
-        </p>
-      </li>
-      <li>
-        <p>
-          <b>[May 2024]</b>
-          <a href="https://dl.acm.org/doi/abs/10.1007/978-3-031-69766-1_21" target="_blank" rel="noopener noreferrer">Disttack: Graph Adversarial Attacks Toward Distributed GNN Training</a>
-          was accepted by <i>Euro-Par 2024</i>.
-        </p>
-      </li>
-    </ul>
-  </div>
+        <div class="contact" id="contact">
+          <a href="mailto:yzhang800@connect.hkust-gz.edu.cn">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="m3 6 9 7 9-7"/></svg>
+            yzhang800@connect.hkust-gz.edu.cn
+          </a>
+          <a href="https://scholar.google.com/citations?user=2qTqNjMAAAAJ&amp;hl=en">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m1 9 11-5 11 5-11 5zM5 11v6q7 5 14 0v-6m3-1v7"/></svg>
+            Google Scholar
+          </a>
+          <a href="https://github.com/zhangyxrepo">
+            <svg class="github" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .65a11.6 11.6 0 0 0-3.67 22.6c.58.1.8-.25.8-.56v-2.16c-3.24.7-3.92-1.37-3.92-1.37-.53-1.34-1.3-1.7-1.3-1.7-1.05-.72.08-.71.08-.71 1.17.08 1.79 1.2 1.79 1.2 1.04 1.79 2.73 1.27 3.4.97.11-.76.41-1.27.75-1.57-2.58-.29-5.29-1.29-5.29-5.74 0-1.27.46-2.31 1.2-3.12-.12-.29-.52-1.47.11-3.07 0 0 .98-.31 3.2 1.19a11.1 11.1 0 0 1 5.81 0c2.21-1.5 3.19-1.19 3.19-1.19.64 1.6.24 2.78.12 3.07.74.81 1.19 1.85 1.19 3.12 0 4.46-2.72 5.44-5.3 5.73.42.36.79 1.06.79 2.14v3.21c0 .31.21.66.8.56A11.6 11.6 0 0 0 12 .65Z"/></svg>
+            GitHub
+          </a>
+          <a href="https://www.jianguoyun.com/p/DVRG1iIQgf3cDBjmvpcGIAA">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 16H7l-4 2 1-4a6 6 0 0 1-2.5-4.5C1.5 6 5 3 9.5 3c4 0 7.2 2.2 7.8 5M16 10c-3.6 0-6.5 2.3-6.5 5.2s2.9 5.2 6.5 5.2c.7 0 1.4-.1 2-.3l3.4 1.5-.9-3a4.6 4.6 0 0 0 2-3.4C22.5 12.3 19.6 10 16 10Z"/><path stroke-width="2.3" d="M6.7 8h.1m5.4 0h.1m1.5 6.2h.1m4.1 0h.1"/></svg>
+            WeChat
+          </a>
+        </div>
+      </div>
+    </section>
 
-  <div class="section-card reveal delay-4" id="research">
-    <h2>Research Interests</h2>
-    <p>My current research focuses on <b>LLM Post-training</b>.</p>
+    <section id="news" aria-labelledby="news-heading">
+      <h2 id="news-heading">News</h2>
+      <ul>
+        <li><a href="#seg-opd">Seg-OPD</a> was accepted to <strong>ICLR 2027</strong>.</li>
+        <li><a href="#ba-logic">BA-Logic</a> was accepted to <strong>WSDM 2027</strong> for an <strong class="oral">oral presentation</strong>.</li>
+      </ul>
+      <details>
+        <summary><span>Earlier news</span><span>Show less</span></summary>
+        <ul>
+          <li><time datetime="2026-06">Jun 2026</time> · Our <a href="https://arxiv.org/abs/2606.25556">BiPACE</a> preprint is on arXiv.</li>
+          <li><time datetime="2026-03">Mar 2026</time> · Our <a href="https://arxiv.org/abs/2603.08270">SCL-GNN</a> and <a href="https://arxiv.org/abs/2603.05004">BA-Logic</a> preprints are on arXiv.</li>
+          <li><time datetime="2025-05">May 2025</time> · Our paper on <a href="#epd">edge perturbation</a> was accepted to IEEE TKDE.</li>
+          <li><time datetime="2024-05">May 2024</time> · <a href="#disttack">Disttack</a> was accepted to Euro-Par 2024.</li>
+        </ul>
+      </details>
+    </section>
 
-    <h2>Selected Publications</h2>
-    <ul class="publication-list">
-      <li>
-        <p>
-          <span class="publication-title">BiPACE: Bisimulation-Guided Policy Optimization with Action Counterfactual Estimation for LLM Agents</span><br />
-          Hanyang Wang, Weijieying Ren, <b>Yuxiang Zhang</b>, Ding Cao, Zhizhao Zeng, Ke Zeng, Tianxiang Zhao.<br />
-          <span class="publication-venue"><a href="https://arxiv.org/abs/2606.25556" target="_blank" rel="noopener noreferrer">arXiv:2606.25556</a>, 2026.</span>
-        </p>
-      </li>
-      <li>
-        <p>
-          <span class="publication-title">Poisoning the Inner Prediction Logic of Graph Neural Networks for Clean-Label Backdoor Attacks</span><br />
-          <b>Yuxiang Zhang</b>, Bin Ma, Enyan Dai.<br />
-          <span class="publication-venue"><a href="https://arxiv.org/abs/2603.05004" target="_blank" rel="noopener noreferrer">arXiv:2603.05004</a>, 2026.</span>
-        </p>
-      </li>
-      <li>
-        <p>
-          <span class="publication-title">Revisiting Edge Perturbation for Graph Neural Network in Graph Data Augmentation and Attack</span><br />
-          Xin Liu<sup>&#8224;</sup>, <b>Yuxiang Zhang</b><sup>&#8224;</sup>, Meng Wu, Mingyu Yan, Kun He, Wei Yan, Shirui Pan, Xiaochun Ye, Dongrui Fan.<br />
-          <a href="https://ieeexplore.ieee.org/abstract/document/10980208/" target="_blank" rel="noopener noreferrer">IEEE TKDE</a> (CCF-A).<br />
-          <span class="note"><sup>&#8224;</sup> Equal contribution.</span>
-        </p>
-      </li>
-      <li>
-        <p>
-          <span class="publication-title">Disttack: Graph Adversarial Attacks Toward Distributed GNN Training</span><br />
-          <b>Yuxiang Zhang</b>, Xin Liu, Meng Wu, Mingyu Yan, Wei Yan, Xiaochun Ye, Dongrui Fan.<br />
-          <a href="https://dl.acm.org/doi/abs/10.1007/978-3-031-69766-1_21" target="_blank" rel="noopener noreferrer">Euro-Par 2024</a> (CCF-B).
-        </p>
-      </li>
-    </ul>
-  </div>
+    <section id="research" aria-labelledby="research-heading">
+      <h2 id="research-heading">Selected Publications</h2>
 
-  <div class="section-card reveal delay-5" id="awards">
-    <h2>Honors &amp; Awards</h2>
-    <ul class="award-list">
-      <li><p>[2025] Outstanding Graduate, Institute of Computing Technology, CAS.</p></li>
-      <li><p>[2024] Merit Student, University of Chinese Academy of Sciences.</p></li>
-      <li><p>[2022] Summa Cum Laude, Xidian University.</p></li>
-      <li><p>[2022] First Class Scholarship for Final-year Undergraduates, Xidian University.</p></li>
-      <li><p>[2020] Chinese National Scholarship for Undergraduates.</p></li>
-      <li><p>[2019] Chinese National Scholarship for Undergraduates.</p></li>
-    </ul>
+      <article id="seg-opd">
+        <a class="figure" href="assets/seg-opd.webp" aria-label="Enlarge the Seg-OPD framework">
+          <img src="assets/seg-opd.webp" width="901" height="349" alt="Seg-OPD framework">
+        </a>
+        <div>
+          <h3><a href="https://arxiv.org/abs/2610.02703">Learning to Revise Reasoning with Segment-wise On-Policy Distillation</a></h3>
+          <p><strong>Yuxiang Zhang</strong>, Ding Cao, Shuting Cui, Lei Wang, Weijieying Ren, Tianxiang Zhao</p>
+          <p class="venue">ICLR 2027</p>
+        </div>
+      </article>
 
-    <div class="visitor-counter">
-      <img src="https://hits.sh/zhangyxrepo.github.io/homepage.svg?style=flat-square&amp;label=Visitors&amp;color=4f7f99" alt="Visitor count" referrerpolicy="no-referrer" />
-    </div>
-  </div>
+      <article id="ba-logic">
+        <a class="figure" href="assets/ba-logic.webp" aria-label="Enlarge the BA-Logic framework">
+          <img src="assets/ba-logic.webp" width="901" height="477" alt="BA-Logic framework">
+        </a>
+        <div>
+          <h3><a href="https://arxiv.org/abs/2603.05004">Poisoning the Inner Prediction Logic of Graph Neural Networks for Clean-Label Backdoor Attacks</a></h3>
+          <p><strong>Yuxiang Zhang</strong>, Bin Ma, Enyan Dai</p>
+          <p class="venue">WSDM 2027 <strong class="oral">(Oral)</strong></p>
+        </div>
+      </article>
 
-  <div id="footer">
-    <div id="footer-text"></div>
-  </div>
-</div>
-</td>
-</tr>
-</table>
+      <article id="bipace">
+        <a class="figure" href="assets/bipace.webp" aria-label="Enlarge the BiPACE framework">
+          <img src="assets/bipace.webp" width="901" height="389" loading="lazy" alt="BiPACE framework">
+        </a>
+        <div>
+          <h3><a href="https://arxiv.org/abs/2606.25556">BiPACE: Bisimulation-Guided Policy Optimization with Action Counterfactual Estimation for LLM Agents</a></h3>
+          <p>Hanyang Wang, Weijieying Ren, <strong>Yuxiang Zhang</strong>, Ding Cao, Zhizhao Zeng, Ke Zeng, Tianxiang Zhao</p>
+          <p class="venue">arXiv 2026</p>
+        </div>
+      </article>
+
+      <article id="epd">
+        <a class="figure" href="assets/epd.webp" aria-label="Enlarge the edge perturbation framework">
+          <img src="assets/epd.webp" width="1008" height="295" loading="lazy" alt="Edge perturbation framework">
+        </a>
+        <div>
+          <h3><a href="https://ieeexplore.ieee.org/document/10980208/">Revisiting Edge Perturbation for Graph Neural Network in Graph Data Augmentation and Attack</a></h3>
+          <p>Xin Liu<sup>*</sup>, <strong>Yuxiang Zhang</strong><sup>*</sup>, Meng Wu, Mingyu Yan, Kun He, Wei Yan, Shirui Pan, Xiaochun Ye, Dongrui Fan</p>
+          <p class="venue">IEEE TKDE 2025</p>
+        </div>
+      </article>
+
+      <article id="disttack">
+        <a class="figure" href="assets/disttack.webp" aria-label="Enlarge the Disttack framework">
+          <img src="assets/disttack.webp" width="948" height="390" loading="lazy" alt="Disttack framework">
+        </a>
+        <div>
+          <h3><a href="https://doi.org/10.1007/978-3-031-69766-1_21">Disttack: Graph Adversarial Attacks Toward Distributed GNN Training</a></h3>
+          <p><strong>Yuxiang Zhang</strong>, Xin Liu, Meng Wu, Wei Yan, Mingyu Yan, Xiaochun Ye, Dongrui Fan</p>
+          <p class="venue">Euro-Par 2024</p>
+        </div>
+      </article>
+      <p class="note">* Equal contribution</p>
+    </section>
+
+    <section id="awards" aria-labelledby="awards-heading">
+      <h2 id="awards-heading">Honors &amp; Awards</h2>
+      <ul>
+        <li><time datetime="2025">2025</time> Outstanding Graduate, Institute of Computing Technology, CAS</li>
+        <li><time datetime="2024">2024</time> Merit Student, University of Chinese Academy of Sciences</li>
+        <li><time datetime="2022">2022</time> Summa Cum Laude, Xidian University</li>
+        <li><time datetime="2022">2022</time> First Class Scholarship for Final-year Undergraduates, Xidian University</li>
+        <li><time datetime="2020">2020</time> Chinese National Scholarship for Undergraduates</li>
+        <li><time datetime="2019">2019</time> Chinese National Scholarship for Undergraduates</li>
+      </ul>
+    </section>
+  </main>
+  <footer class="container">
+    <em>It is the courage to continue that counts.</em>
+    <img src="https://hits.sh/zhangyxrepo.github.io/homepage.svg?style=flat-square&amp;label=Visitors&amp;color=4f7f99" alt="Visitor count" referrerpolicy="no-referrer" loading="lazy" height="20">
+    <a href="#top">Back to top ↑</a>
+  </footer>
+
+  <dialog aria-label="Paper figure">
+    <form method="dialog"><button aria-label="Close figure">×</button></form>
+  </dialog>
+  <script>
+    const viewer = document.querySelector('dialog');
+    if (viewer.showModal) {
+      const figure = new Image();
+      viewer.append(figure);
+      for (const link of document.querySelectorAll('.figure')) {
+        link.addEventListener('click', event => {
+          if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+          event.preventDefault();
+          figure.src = link.href;
+          figure.alt = link.querySelector('img').alt;
+          viewer.showModal();
+        });
+      }
+      viewer.addEventListener('click', event => {
+        if (event.target === viewer) viewer.close();
+      });
+    }
+  </script>
 </body>
 </html>
