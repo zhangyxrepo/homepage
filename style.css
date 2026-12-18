@@ -78,6 +78,7 @@ nav a { color: white; padding-block: .6rem; }
   aspect-ratio: 1;
   border-radius: 50%;
   object-fit: cover;
+  object-position: 50% 6%;
   justify-self: center;
 }
 .profile p { margin-top: .8rem; text-wrap: pretty; }
