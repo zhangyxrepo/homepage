@@ -1,6 +1,6 @@
 # 个人主页更新与发布
 
-本仓库的 `main` 分支已跟踪 `zhangyxrepo/homepage` 的 `origin/main`，并已配置 SSH 推送。
+本地路径、GitHub 仓库、远端地址、站点入口和访客统计见 [AGENT.md](./AGENT.md)。
 
 - 除非用户明确要求仅在本地修改，更新主页时默认完成发布和线上验证。检查本次改动后，只提交与任务相关的文件，在 `main` 上直接执行 `git push`，无需再次确认或通过网页逐个上传。
 - 推送后，等待该提交的 GitHub Pages 部署完成，访问 [正式主页](https://zhangyxrepo.github.io/homepage/) 逐项核对本次改动。涉及样式或布局时，检查桌面和手机显示效果。涉及链接或交互时，实际打开或操作验证。
