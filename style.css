@@ -124,13 +124,6 @@ footer {
   font-size: .94rem;
 }
 footer em { margin-right: auto; }
-.privacy { flex-basis: 100%; font-size: .85rem; }
-.privacy [inert] {
-  display: inline-block;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-}
 
 dialog { border: 0; padding: 2.8rem 1rem 1rem; max-width: 96vw; }
 dialog::backdrop { background: #101113b3; }
