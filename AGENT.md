@@ -15,8 +15,6 @@
 
 ## 访客统计
 
-- 页脚保留原有 `hits.sh/zhangyxrepo.github.io/homepage.svg` 计数。Flag Counter 从地图首次加载时开始按 IP 估算国家和地区，两项统计独立，无法从原计数还原历史地区。
-- 沿用计数器 ID `VXSO`。点击缩略图查看[地区统计](https://info.flagcounter.com/VXSO)，点击 “Visitor map” 打开[交互地图](https://s05.flagcounter.com/gmap/VXSO/)。统计页公开最近访客的大致地区和访问时间，不显示原始 IP。
-- 若地图长时间不更新，先检查图片请求和统计页。[服务说明](https://flagcounter.com/faq.html) 提到免费计数器超过 30 天没有新访客可能被移除。
-- 本地预览也可能计入访问。反复调试排版时可拦截两个统计图片请求，线上验收时确认图片和两个链接均可用。
+- 页脚通过 `hits.sh/zhangyxrepo.github.io/homepage.svg` 展示累计访问量。本地预览也可能计入访问。
+- 逐次访问的 IP 和时间仅供站主登录后查看。旧版 Flag Counter 会公开最近访问时间，已从主页移除。验收时检查未登录访客无法看到明细。
 - GitHub Pages 只托管静态文件，旧的 `record_ip.php` 不执行。不要把访客日志或私密凭据放入公开仓库。
